@@ -44,7 +44,7 @@ trail running shoes,1K – 10K,Low
 
 1. Download or clone this repository:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/gakpe.git
+   git clone https://github.com/sabrysuleiman/Google-Ads-Keyword-Planner-Exporter.git
    ```
 2. Open Chrome and go to `chrome://extensions`
 3. Enable **Developer mode** (toggle in the top-right corner)
