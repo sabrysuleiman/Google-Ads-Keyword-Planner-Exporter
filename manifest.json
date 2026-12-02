@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Google Ads Keyword Planner Exporter (GAKPE)",
+  "version": "1.0",
+  "description": "Fast export of Keyword Planner rows: keyword, Avg. monthly searches, Competition to CSV.",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "https://ads.google.com/*"
+  ]
+}

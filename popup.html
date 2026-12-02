@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Planner Exporter</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --success-color: #10b981;
+            --success-hover: #059669;
+            --terminal-bg: #090d16;
+            --terminal-border: #334155;
+            --border-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 360px;
+            padding: 16px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .badge {
+            background: #1e293b;
+            color: #38bdf8;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 1px solid #334155;
+        }
+
+        .hint {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .hint code {
+            color: #e2e8f0;
+            font-size: 11px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        button {
+            flex: 1;
+            padding: 9px 12px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s, opacity 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        #startBtn {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        #startBtn:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        #exportBtn {
+            background: var(--success-color);
+            color: #ffffff;
+        }
+
+        #exportBtn:hover:not(:disabled) {
+            background: var(--success-hover);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-wrapper {
+            margin-bottom: 14px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #1e293b;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .terminal-box {
+            background: var(--terminal-bg);
+            border: 1px solid var(--terminal-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .terminal-header {
+            background: #1e293b;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .terminal-title {
+            font-family: monospace;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+        }
+
+        .terminal-body {
+            height: 140px;
+            padding: 10px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Fira Code', 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .log-line {
+            margin-bottom: 2px;
+        }
+        .log-time { color: #64748b; }
+        .log-info { color: #38bdf8; }
+        .log-scrape { color: #a78bfa; }
+        .log-success { color: #4ade80; }
+        .log-warn { color: #fbbf24; }
+        .log-error { color: #f87171; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h3>Keyword Planner Export</h3>
+        <span class="badge">CSV</span>
+    </div>
+
+    <p class="hint">Open <code>ads.google.com &gt; Keyword Planner</code> results table, then click Start. Exports <code>keyword, Avg. monthly searches, Competition</code>.</p>
+
+    <div class="button-group">
+        <button id="startBtn">▶ Start Export</button>
+        <button id="exportBtn" disabled>💾 Export CSV</button>
+    </div>
+
+    <div class="progress-wrapper">
+        <div class="progress-header">
+            <span>Progress</span>
+            <span id="progressText">0 keywords</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="terminal-box">
+        <div class="terminal-header">
+            <div class="terminal-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+            </div>
+            <span class="terminal-title">process.log</span>
+            <span></span>
+        </div>
+        <div class="terminal-body" id="terminalLog"></div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
